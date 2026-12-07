@@ -1,0 +1,21 @@
+{
+  "name": "acond-nl",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "build:preview": "PREVIEW=1 astro build --outDir dist-preview",
+    "check": "astro check"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource-variable/figtree": "^5.3.0",
+    "astro": "^7.4.14"
+  },
+  "private": true,
+  "type": "module"
+}

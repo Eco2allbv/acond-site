@@ -1,0 +1,10 @@
+---
+import Basis from '../layouts/Basis.astro';
+import PaginaKop from '../components/PaginaKop.astro';
+import { url } from '../lib/url';
+---
+<Basis titel="Pagina niet gevonden">
+  <PaginaKop titel="Deze pagina bestaat niet (meer)" lead="Misschien is de pagina verplaatst. Bekijk onze warmtepompen of neem contact op.">
+    <a class="knop primair" href={url('/warmtepompen/')}>Naar de warmtepompen</a>
+  </PaginaKop>
+</Basis>

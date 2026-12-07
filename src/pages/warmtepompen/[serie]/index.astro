@@ -1,0 +1,50 @@
+---
+import Basis from '../../../layouts/Basis.astro';
+import PaginaKop from '../../../components/PaginaKop.astro';
+import { getCollection } from 'astro:content';
+import { url } from '../../../lib/url';
+
+export async function getStaticPaths() {
+  const series = await getCollection('series');
+  return series.map((s) => ({ params: { serie: s.id }, props: { s } }));
+}
+const { s } = Astro.props;
+const modellen = (await getCollection('producten')).filter((p) => p.data.serie.id === s.id);
+---
+<Basis titel={s.data.naam} omschrijving={s.data.kort}>
+  <PaginaKop eyebrow={s.data.vermogensbereik} titel={s.data.naam} lead={s.data.intro} kruimels={[{ label: 'Warmtepompen', href: '/warmtepompen/' }, { label: s.data.naam }]} />
+
+  <section class="sectie">
+    <div class="wrap">
+      <h2>Modellen</h2>
+      <div class="grid drie" style="margin-top:24px">
+        {modellen.map((m) => (
+          <a class="kaart" href={url(`/warmtepompen/${s.id}/${m.id}/`)}>
+            <div class="foto-plek">Productfoto {m.data.naam}</div>
+            <h3>{m.data.naam}</h3>
+            {m.data.status === 'concept' && <span class="label concept">Specificaties volgen</span>}
+            <p>{m.data.kort}</p>
+            <span class="meer">Bekijk model →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sectie zacht">
+    <div class="wrap grid twee">
+      <div>
+        <h2>Kenmerken van de serie</h2>
+        {s.data.geschiktVoor.length > 0 && <p class="lead">Geschikt voor: {s.data.geschiktVoor.join(', ')}.</p>}
+      </div>
+      <ul class="kenmerken">
+        {s.data.kenmerken.map((k) => <li>{k.tekst}</li>)}
+      </ul>
+    </div>
+    <div class="wrap"><p class="bronregel">Bron kenmerken: {s.data.kenmerken[0]?.bron.document}, gecontroleerd {s.data.kenmerken[0]?.bron.peildatum.toLocaleDateString('nl-NL')}.</p></div>
+  </section>
+</Basis>
+<style>
+  .kenmerken { margin: 0; padding-left: 20px; display: grid; gap: 10px; font-weight: 550; }
+  .bronregel { font-size: .85rem; color: var(--grijs); margin-top: 32px; }
+</style>

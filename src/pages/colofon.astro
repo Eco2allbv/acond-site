@@ -1,0 +1,14 @@
+---
+import Basis from '../layouts/Basis.astro';
+import PaginaKop from '../components/PaginaKop.astro';
+import site from '../data/site.json';
+import { url } from '../lib/url';
+---
+<Basis titel="Colofon">
+  <PaginaKop eyebrow="Colofon" titel="Colofon" lead="Gegevens van de eigenaar van deze website." kruimels={[{ label: 'Colofon' }]} />
+  <section class="sectie">
+    <div class="wrap">
+      <div class="prose"><p>Deze website is eigendom van {site.eigenaar}, {site.rolEigenaar.toLowerCase()}.</p><p>ACOND® is een geregistreerd merk van ACOND a.s.</p></div>
+    </div>
+  </section>
+</Basis>

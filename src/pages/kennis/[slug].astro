@@ -1,0 +1,28 @@
+---
+import Basis from '../../layouts/Basis.astro';
+import PaginaKop from '../../components/PaginaKop.astro';
+import { getCollection, render } from 'astro:content';
+import { zichtbaar } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', zichtbaar);
+  return posts.map((p) => ({ params: { slug: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+const { Content } = await render(p);
+---
+<Basis titel={p.data.titel} omschrijving={p.data.samenvatting}>
+  <PaginaKop eyebrow={p.data.datum.toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' })} titel={p.data.titel} lead={p.data.samenvatting} kruimels={[{ label: 'Kennis', href: '/kennis/' }, { label: p.data.titel }]} />
+  <section class="sectie">
+    <article class="wrap prose">
+      {p.data.concept && <p class="melding">Concept: dit artikel is nog niet goedgekeurd en wordt in productie niet getoond.</p>}
+      <Content />
+      {p.data.bronnen.length > 0 && (
+        <>
+          <h2>Bronnen</h2>
+          <ul>{p.data.bronnen.map((b) => <li>{b.url ? <a href={b.url}>{b.titel}</a> : b.titel}</li>)}</ul>
+        </>
+      )}
+    </article>
+  </section>
+</Basis>

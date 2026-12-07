@@ -1,0 +1,24 @@
+---
+import Basis from '../../layouts/Basis.astro';
+import PaginaKop from '../../components/PaginaKop.astro';
+import { getCollection } from 'astro:content';
+import { url, zichtbaar } from '../../lib/url';
+const posts = (await getCollection('blog', zichtbaar)).sort((a, b) => +b.data.datum - +a.data.datum);
+const doelgroep = { installateur: 'Voor installateurs', woningeigenaar: 'Voor woningeigenaren', beide: 'Voor iedereen' };
+---
+<Basis titel="Kennis & blog">
+  <PaginaKop eyebrow="Kennis" titel="Kennis & blog" lead="Uitleg over warmtepompen, regelgeving, subsidie en projecten." kruimels={[{ label: 'Kennis' }]} />
+  <section class="sectie">
+    <div class="wrap grid drie">
+      {posts.map((p) => (
+        <a class="kaart" href={url(`/kennis/${p.id}/`)}>
+          <span class="label">{doelgroep[p.data.doelgroep]}</span>
+          {p.data.concept && <span class="label concept">Concept – wacht op goedkeuring</span>}
+          <h3>{p.data.titel}</h3>
+          <p>{p.data.samenvatting}</p>
+          <span class="meer">Lees verder →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</Basis>

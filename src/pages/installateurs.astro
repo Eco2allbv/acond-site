@@ -1,0 +1,19 @@
+---
+import Basis from '../layouts/Basis.astro';
+import PaginaKop from '../components/PaginaKop.astro';
+import site from '../data/site.json';
+import { url } from '../lib/url';
+---
+<Basis titel="Voor installateurs">
+  <PaginaKop eyebrow="Installateurs" titel="Voor installateurs" lead="Documentatie, specificaties en ondersteuning per ACOND-model." kruimels={[{ label: 'Voor installateurs' }]} />
+  <section class="sectie">
+    <div class="wrap">
+      <div class="grid drie">
+        <a class="kaart" href={url('/warmtepompen/vergelijken/')}><h3>Vergelijker</h3><p>Zet tot drie modellen naast elkaar.</p><span class="meer">Vergelijken →</span></a>
+        <div class="kaart"><h3>Downloadcentrum</h3><p>Datasheets, installatiehandleidingen, certificaten en tekeningen per model. Wordt gevuld zodra de documenten zijn aangeleverd.</p></div>
+        <div class="kaart"><h3>ISDE-subsidie</h3><p>Meldcodes en actuele bedragen staan bij de RVO. Wij tonen per model de meldcode met peildatum.</p><a href="https://www.rvo.nl/subsidies-financiering/isde" class="meer">Naar RVO →</a></div>
+      </div>
+      <div class="kaart" style="margin-top:24px"><h3>Technische dienst</h3><p>Vraag over een installatie of project? Bel <a href={site.telefoonLink}>{site.telefoon}</a> of mail <a href={`mailto:${site.email}`}>{site.email}</a>.</p></div>
+    </div>
+  </section>
+</Basis>

@@ -1,0 +1,39 @@
+---
+import Basis from '../../layouts/Basis.astro';
+import PaginaKop from '../../components/PaginaKop.astro';
+import { getCollection } from 'astro:content';
+import { url } from '../../lib/url';
+
+const series = (await getCollection('series')).sort((a, b) => a.data.volgorde - b.data.volgorde);
+const producten = await getCollection('producten');
+---
+<Basis titel="Warmtepompen">
+  <PaginaKop eyebrow="Assortiment" titel="ACOND warmtepompen" lead="Drie series lucht/water-warmtepompen. Kies op vermogen en toepassing, of vergelijk modellen direct naast elkaar." kruimels={[{ label: 'Warmtepompen' }]}>
+    <a class="knop secundair" href={url('/warmtepompen/vergelijken/')} style="margin-top:12px">Modellen vergelijken</a>
+  </PaginaKop>
+
+  {series.map((s, i) => (
+    <section class:list={['sectie', { zacht: i % 2 === 1 }]}>
+      <div class="wrap grid twee serie-rij">
+        <div class="foto-plek">Productfoto {s.data.naam}</div>
+        <div>
+          <span class="eyebrow">{s.data.vermogensbereik}</span>
+          <h2>{s.data.naam}</h2>
+          <p>{s.data.intro}</p>
+          <ul class="modellen">
+            {producten.filter((p) => p.data.serie.id === s.id).map((p) => (
+              <li><a href={url(`/warmtepompen/${s.id}/${p.id}/`)}>{p.data.naam}</a>{p.data.status === 'concept' && <span class="label concept">specs volgen</span>}</li>
+            ))}
+          </ul>
+          <a class="knop primair" href={url(`/warmtepompen/${s.id}/`)}>Naar {s.data.naam}</a>
+        </div>
+      </div>
+    </section>
+  ))}
+</Basis>
+<style>
+  .serie-rij { align-items: center; gap: 56px; }
+  .modellen { list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 8px; }
+  .modellen li { display: flex; gap: 10px; align-items: center; }
+  .modellen a { font-weight: 650; text-decoration: none; }
+</style>

@@ -1,0 +1,60 @@
+{
+  "naam": "ACOND Grandis",
+  "volgorde": 2,
+  "kort": "Lucht/water-warmtepomp, 1,7 tot 29 kW (in cascade tot 290 kW).",
+  "intro": "De Grandis-serie bestaat uit de Grandis PN, Grandis PR en Grandis L. In cascade-opstelling geschikt voor grotere vermogens.",
+  "vermogensbereik": "1,7 tot 29 kW (in cascade tot 290 kW)",
+  "geschiktVoor": [
+    "Grotere gebouwen via cascade-opstelling"
+  ],
+  "kenmerken": [
+    {
+      "tekst": "Koudemiddel R290 (propaan)",
+      "bron": {
+        "document": "Huidige website acond.nl (te verifiëren met officiële ACOND-datasheet)",
+        "url": "https://acond.nl",
+        "peildatum": "2026-12-04"
+      }
+    },
+    {
+      "tekst": "Roestvrijstalen behuizing",
+      "bron": {
+        "document": "Huidige website acond.nl (te verifiëren met officiële ACOND-datasheet)",
+        "url": "https://acond.nl",
+        "peildatum": "2026-12-04"
+      }
+    },
+    {
+      "tekst": "Copeland-compressor en Ziehl-Abegg-ventilator",
+      "bron": {
+        "document": "Huidige website acond.nl (te verifiëren met officiële ACOND-datasheet)",
+        "url": "https://acond.nl",
+        "peildatum": "2026-12-04"
+      }
+    },
+    {
+      "tekst": "Geproduceerd in Europa",
+      "bron": {
+        "document": "Huidige website acond.nl (te verifiëren met officiële ACOND-datasheet)",
+        "url": "https://acond.nl",
+        "peildatum": "2026-12-04"
+      }
+    },
+    {
+      "tekst": "5 jaar garantie op warmtepomp en compressor",
+      "bron": {
+        "document": "Huidige website acond.nl (te verifiëren met officiële ACOND-datasheet)",
+        "url": "https://acond.nl",
+        "peildatum": "2026-12-04"
+      }
+    },
+    {
+      "tekst": "Bediening en monitoring op afstand",
+      "bron": {
+        "document": "Huidige website acond.nl (te verifiëren met officiële ACOND-datasheet)",
+        "url": "https://acond.nl",
+        "peildatum": "2026-12-04"
+      }
+    }
+  ]
+}

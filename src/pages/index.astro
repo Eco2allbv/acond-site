@@ -1,0 +1,140 @@
+---
+import Basis from '../layouts/Basis.astro';
+import { getCollection } from 'astro:content';
+import { url, zichtbaar } from '../lib/url';
+
+const series = (await getCollection('series')).sort((a, b) => a.data.volgorde - b.data.volgorde);
+const kenmerken = series[0]?.data.kenmerken ?? [];
+const posts = (await getCollection('blog', zichtbaar)).sort((a, b) => +b.data.datum - +a.data.datum).slice(0, 3);
+---
+<Basis titel="Home" donkereHeader>
+  <section class="hero">
+    <div class="gloed rood" aria-hidden="true"></div>
+    <div class="gloed blauw" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <span class="eyebrow">ACOND lucht/water-warmtepompen</span>
+      <h1>Warmte met rust.</h1>
+      <p class="hero-lead">Europese warmtepompen met natuurlijk koudemiddel R290, hoge aanvoertemperatuur en vijf jaar garantie. Voor de nieuwbouwwoning tot het monumentale pand.</p>
+      <div class="ingangen">
+        <a class="ingang" href={url('/installateurs/')}>
+          <span class="ingang-label">Ik ben installateur</span>
+          <span class="ingang-tekst">Specificaties, vergelijker, downloads en technische ondersteuning</span>
+          <span class="pijl" aria-hidden="true">→</span>
+        </a>
+        <a class="ingang" href={url('/warmtepompen/')}>
+          <span class="ingang-label">Ik ben woningeigenaar</span>
+          <span class="ingang-tekst">Welke ACOND past bij mijn woning, en hoe kom ik aan een installateur?</span>
+          <span class="pijl" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sectie">
+    <div class="wrap">
+      <span class="eyebrow">Het assortiment</span>
+      <h2>Drie series, één manier van bouwen</h2>
+      <p class="lead">Elke serie heeft een eigen vermogensbereik. Kies de serie, vergelijk de modellen en download direct de documentatie.</p>
+      <div class="grid drie" style="margin-top:40px">
+        {series.map((s) => (
+          <a class="kaart serie" href={url(`/warmtepompen/${s.id}/`)}>
+            <div class="foto-plek">Productfoto {s.data.naam}</div>
+            <h3>{s.data.naam}</h3>
+            <p class="bereik">{s.data.vermogensbereik}</p>
+            <p>{s.data.intro}</p>
+            <span class="meer">Bekijk de serie →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sectie zacht">
+    <div class="wrap grid twee waarom">
+      <div>
+        <span class="eyebrow">Waarom ACOND</span>
+        <h2>Degelijk gebouwd, eerlijk gespecificeerd</h2>
+        <p class="lead">Op deze site vindt u bij elke waarde de bron. Geen loze beloftes, wel de gegevens waarmee u een goede keuze maakt.</p>
+        <a class="knop secundair" href={url('/over-acond/')}>Over ACOND</a>
+      </div>
+      <ul class="kenmerken">
+        {kenmerken.map((k) => <li><span class="vink" aria-hidden="true"></span>{k.tekst}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sectie installateur">
+    <div class="wrap grid twee">
+      <div>
+        <span class="eyebrow">Voor installateurs</span>
+        <h2>Alles voor de offerte en de oplevering op één plek</h2>
+        <p class="lead">Datasheets, installatiehandleidingen, certificaten en ISDE-informatie per model. Altijd de laatste versie.</p>
+      </div>
+      <div class="snel">
+        <a class="kaart" href={url('/warmtepompen/vergelijken/')}><h3>Modellen vergelijken</h3><p>Zet tot drie modellen naast elkaar.</p></a>
+        <a class="kaart" href={url('/installateurs/')}><h3>Downloadcentrum</h3><p>Documentatie per serie en model.</p></a>
+        <a class="kaart" href={url('/contact/')}><h3>Technische dienst</h3><p>Vraag over een project of installatie?</p></a>
+      </div>
+    </div>
+  </section>
+
+  {posts.length > 0 && (
+    <section class="sectie zacht">
+      <div class="wrap">
+        <span class="eyebrow">Kennis</span>
+        <h2>Laatste artikelen</h2>
+        <div class="grid drie" style="margin-top:32px">
+          {posts.map((p) => (
+            <a class="kaart" href={url(`/kennis/${p.id}/`)}>
+              {p.data.concept && <span class="label concept">Concept – wacht op goedkeuring</span>}
+              <h3>{p.data.titel}</h3>
+              <p>{p.data.samenvatting}</p>
+              <span class="meer">Lees verder →</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="cta">
+    <div class="wrap cta-inner">
+      <h2>Advies over een project?</h2>
+      <p>Onze technische dienst denkt mee over de juiste ACOND voor uw situatie.</p>
+      <a class="knop primair" href={url('/contact/')}>Neem contact op</a>
+    </div>
+  </section>
+</Basis>
+
+<style>
+  .hero { position: relative; overflow: hidden; background: radial-gradient(120% 90% at 85% 10%, #0a63b8 0%, var(--blauw) 38%, var(--blauw-diep) 100%); color: var(--wit); margin-top: -77px; padding: 190px 0 110px; }
+  .gloed { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .55; }
+  .gloed.rood { width: 360px; height: 360px; background: var(--rood); right: 8%; bottom: -160px; opacity: .35; }
+  .gloed.blauw { width: 520px; height: 520px; background: var(--blauw-licht); right: -120px; top: -180px; opacity: .35; }
+  .hero-inner { position: relative; }
+  .hero .eyebrow { color: #8fd3f5; }
+  .hero h1 { max-width: 14ch; }
+  .hero-lead { font-size: 1.25rem; max-width: 52ch; color: #d6e4f3; }
+  .ingangen { display: grid; grid-template-columns: repeat(2, minmax(0, 380px)); gap: 18px; margin-top: 40px; }
+  .ingang { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 24px 56px 24px 24px; border-radius: var(--radius); background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); color: var(--wit); text-decoration: none; transition: background .15s; }
+  .ingang:hover { background: rgba(255,255,255,.16); }
+  .ingang-label { font-weight: 700; font-size: 1.15rem; }
+  .ingang-tekst { color: #c9d6e6; font-size: .97rem; }
+  .pijl { position: absolute; right: 22px; top: 50%; transform: translateY(-50%); font-size: 1.4rem; }
+  @media (max-width: 760px) { .ingangen { grid-template-columns: 1fr; } }
+
+  .bereik { font-weight: 700; color: var(--blauw); margin: 0; }
+  .serie .foto-plek { margin-bottom: 12px; }
+  .waarom { align-items: center; }
+  .kenmerken { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .kenmerken li { display: flex; gap: 14px; align-items: center; background: var(--wit); border: 1px solid var(--lijn); border-radius: 12px; padding: 16px 18px; font-weight: 550; }
+  .vink { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--blauw); position: relative; }
+  .vink::after { content: ''; position: absolute; left: 7px; top: 4px; width: 6px; height: 11px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .snel { display: grid; gap: 14px; }
+  .snel .kaart { padding: 20px 24px; }
+  .snel h3 { margin: 0; }
+  .snel p { margin: 0; color: var(--grijs); }
+  .cta { background: var(--blauw); color: var(--wit); padding: 72px 0; }
+  .cta-inner { text-align: center; }
+  .cta p { color: #c9d6e6; margin-bottom: 24px; }
+</style>

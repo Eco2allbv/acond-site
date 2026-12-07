@@ -1,0 +1,17 @@
+---
+import Basis from '../layouts/Basis.astro';
+import PaginaKop from '../components/PaginaKop.astro';
+import site from '../data/site.json';
+import { url } from '../lib/url';
+---
+<Basis titel="Contact">
+  <PaginaKop eyebrow="Contact" titel="Contact" lead="Vragen over een ACOND-warmtepomp of een project? Wij helpen u verder." kruimels={[{ label: 'Contact' }]} />
+  <section class="sectie">
+    <div class="wrap">
+      <div class="grid twee">
+        <div class="kaart"><h3>Bel of mail</h3><p><a href={site.telefoonLink}>{site.telefoon}</a><br/><a href={`mailto:${site.email}`}>{site.email}</a></p></div>
+        <div class="kaart"><h3>Contactformulier</h3><p class="melding">Het formulier wordt gekoppeld zodra bekend is waar berichten binnen moeten komen (mailbox of app.eco2all.nl).</p></div>
+      </div>
+    </div>
+  </section>
+</Basis>

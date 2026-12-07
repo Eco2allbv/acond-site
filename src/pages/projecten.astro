@@ -1,0 +1,14 @@
+---
+import Basis from '../layouts/Basis.astro';
+import PaginaKop from '../components/PaginaKop.astro';
+import site from '../data/site.json';
+import { url } from '../lib/url';
+---
+<Basis titel="Projecten">
+  <PaginaKop eyebrow="Referenties" titel="Projecten" lead="ACOND-installaties in de praktijk, van woning tot utiliteit." kruimels={[{ label: 'Projecten' }]} />
+  <section class="sectie">
+    <div class="wrap">
+      <p class="melding">Hier komen referentieprojecten met foto, woningtype, model en ervaring. Lever projectfoto's en gegevens aan via de map inbox/ in de repository; Claude maakt er een projectpagina van ter goedkeuring.</p>
+    </div>
+  </section>
+</Basis>

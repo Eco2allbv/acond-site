@@ -1,0 +1,64 @@
+---
+import Basis from '../../../layouts/Basis.astro';
+import PaginaKop from '../../../components/PaginaKop.astro';
+import { getCollection, getEntry } from 'astro:content';
+import { url, asset } from '../../../lib/url';
+
+export async function getStaticPaths() {
+  const producten = await getCollection('producten');
+  return producten.map((p) => ({ params: { serie: p.data.serie.id, model: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+const serie = await getEntry(p.data.serie);
+const bronnen = [...new Map(p.data.specs.map((s) => [s.bron.document, s.bron])).values()];
+---
+<Basis titel={p.data.naam} omschrijving={p.data.kort}>
+  <PaginaKop eyebrow={serie?.data.naam} titel={p.data.naam} kruimels={[{ label: 'Warmtepompen', href: '/warmtepompen/' }, { label: serie?.data.naam ?? '', href: `/warmtepompen/${serie?.id}/` }, { label: p.data.naam }]} />
+
+  <section class="sectie">
+    <div class="wrap grid twee model">
+      {p.data.foto ? <img src={asset(p.data.foto)} alt={p.data.naam} /> : <div class="foto-plek">Productfoto {p.data.naam}</div>}
+      <div>
+        <p class="lead">{p.data.kort}</p>
+        <div class="acties">
+          <a class="knop primair" href={url('/contact/')}>Advies of offerte via installateur</a>
+          <a class="knop secundair" href={url('/warmtepompen/vergelijken/')}>Vergelijken</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sectie zacht">
+    <div class="wrap">
+      <h2>Technische specificaties</h2>
+      {p.data.specs.length === 0 ? (
+        <p class="melding">De specificaties van de {p.data.naam} worden toegevoegd zodra de officiële ACOND-datasheet is verwerkt en door Eco2all is gecontroleerd. Neem gerust contact op voor de actuele datasheet.</p>
+      ) : (
+        <>
+          <table class="specs">
+            <tbody>
+              {p.data.specs.map((s) => (
+                <tr><th>{s.label}{s.conditie && <small> ({s.conditie})</small>}</th><td>{s.waarde}{s.eenheid ? ` ${s.eenheid}` : ''}</td></tr>
+              ))}
+            </tbody>
+          </table>
+          <p class="bron">Bron: {bronnen.map((b) => `${b.document} (gecontroleerd ${b.peildatum.toLocaleDateString('nl-NL')})`).join('; ')}.</p>
+        </>
+      )}
+    </div>
+  </section>
+
+  <section class="sectie">
+    <div class="wrap">
+      <h2>Downloads</h2>
+      {p.data.downloads.length === 0 ? <p>Documentatie volgt. Vraag de datasheet op via <a href={url('/contact/')}>contact</a>.</p> : (
+        <ul>{p.data.downloads.map((d) => <li><a href={asset(d.bestand)}>{d.titel}</a> <span class="label">{d.type}</span></li>)}</ul>
+      )}
+    </div>
+  </section>
+</Basis>
+<style>
+  .model { align-items: center; gap: 56px; }
+  .acties { display: flex; flex-wrap: wrap; gap: 12px; }
+  .bron { font-size: .85rem; color: var(--grijs); margin-top: 16px; }
+</style>

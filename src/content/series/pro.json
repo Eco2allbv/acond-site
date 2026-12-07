@@ -1,0 +1,58 @@
+{
+  "naam": "ACOND Pro",
+  "volgorde": 1,
+  "kort": "Lucht/water-warmtepomp, 1,7 tot 18 kW.",
+  "intro": "De Pro-serie bestaat uit de Pro-N en de Pro-R.",
+  "vermogensbereik": "1,7 tot 18 kW",
+  "geschiktVoor": [],
+  "kenmerken": [
+    {
+      "tekst": "Koudemiddel R290 (propaan)",
+      "bron": {
+        "document": "Huidige website acond.nl (te verifiëren met officiële ACOND-datasheet)",
+        "url": "https://acond.nl",
+        "peildatum": "2026-12-04"
+      }
+    },
+    {
+      "tekst": "Roestvrijstalen behuizing",
+      "bron": {
+        "document": "Huidige website acond.nl (te verifiëren met officiële ACOND-datasheet)",
+        "url": "https://acond.nl",
+        "peildatum": "2026-12-04"
+      }
+    },
+    {
+      "tekst": "Copeland-compressor en Ziehl-Abegg-ventilator",
+      "bron": {
+        "document": "Huidige website acond.nl (te verifiëren met officiële ACOND-datasheet)",
+        "url": "https://acond.nl",
+        "peildatum": "2026-12-04"
+      }
+    },
+    {
+      "tekst": "Geproduceerd in Europa",
+      "bron": {
+        "document": "Huidige website acond.nl (te verifiëren met officiële ACOND-datasheet)",
+        "url": "https://acond.nl",
+        "peildatum": "2026-12-04"
+      }
+    },
+    {
+      "tekst": "5 jaar garantie op warmtepomp en compressor",
+      "bron": {
+        "document": "Huidige website acond.nl (te verifiëren met officiële ACOND-datasheet)",
+        "url": "https://acond.nl",
+        "peildatum": "2026-12-04"
+      }
+    },
+    {
+      "tekst": "Bediening en monitoring op afstand",
+      "bron": {
+        "document": "Huidige website acond.nl (te verifiëren met officiële ACOND-datasheet)",
+        "url": "https://acond.nl",
+        "peildatum": "2026-12-04"
+      }
+    }
+  ]
+}

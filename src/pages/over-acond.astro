@@ -1,0 +1,17 @@
+---
+import Basis from '../layouts/Basis.astro';
+import PaginaKop from '../components/PaginaKop.astro';
+import site from '../data/site.json';
+import { url } from '../lib/url';
+---
+<Basis titel="Over ACOND">
+  <PaginaKop eyebrow="Het merk" titel="Over ACOND" lead="ACOND ontwikkelt en produceert warmtepompen in Europa. In Nederland worden ze geïmporteerd door Eco2all." kruimels={[{ label: 'Over ACOND' }]} />
+  <section class="sectie">
+    <div class="wrap">
+      <div class="grid twee">
+        <div class="prose"><h2>De fabrikant</h2><p>ACOND a.s. is een Tsjechische fabrikant van warmtepompen. De productie vindt plaats in Europa.</p><p>De garantie bedraagt 5 jaar op warmtepomp en compressor.</p></div>
+        <div class="prose"><h2>De importeur</h2><p>{site.eigenaar} is officieel importeur van ACOND in Nederland en verzorgt verkoop via installateurs, technische ondersteuning en service.</p><a class="knop primair" href={url('/contact/')}>Contact met Eco2all</a></div>
+      </div>
+    </div>
+  </section>
+</Basis>

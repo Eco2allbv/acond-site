@@ -1,0 +1,24 @@
+name: Controle
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Bouwen (faalt bij ontbrekende bronnen of fout schema)
+        run: npm run build
+      - name: Verboden claims
+        run: |
+          if grep -rniE "stilste|keer stiller|goedkoopste|beste warmtepomp" src/content src/pages; then
+            echo "::error::Claim zonder bron gevonden. Zie CLAUDE.md, regel 2."; exit 1; fi
+      - name: Dode links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --offline --no-progress dist
+          fail: true

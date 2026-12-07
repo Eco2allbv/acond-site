@@ -1,0 +1,74 @@
+@import '@fontsource-variable/figtree';
+
+/* ACOND-kleuren volgens de logomanual */
+:root {
+  --blauw: #004187;        /* CMYK 100/72/0/20 – hoofdkleur */
+  --blauw-licht: #009fe3;  /* CMYK 100/0/0/0  – gradiënt/steun */
+  --blauw-diep: #002a57;
+  --rood: #e30000;         /* CMYK 0/100/100/0 – accent, spaarzaam */
+  --rood-donker: #8d1a14;
+  --inkt: #1d1d1b;         /* CMYK 0/0/0/100 */
+  --grijs: #5b6470;
+  --lijn: #dfe4ea;
+  --zacht: #f3f6f9;
+  --wit: #ffffff;
+
+  --font: 'Figtree Variable', 'Helvetica Neue', Arial, sans-serif;
+  --breedte: 1180px;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--inkt);
+  background: var(--wit);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: var(--blauw); }
+h1, h2, h3 { line-height: 1.15; letter-spacing: -0.015em; margin: 0 0 0.5em; }
+h1 { font-size: clamp(2.2rem, 4.6vw, 3.8rem); font-weight: 750; }
+h2 { font-size: clamp(1.6rem, 2.8vw, 2.3rem); font-weight: 700; }
+h3 { font-size: 1.2rem; font-weight: 700; }
+p { margin: 0 0 1em; }
+
+.wrap { max-width: var(--breedte); margin: 0 auto; padding: 0 24px; }
+.sectie { padding: 88px 0; }
+.sectie.zacht { background: var(--zacht); }
+.eyebrow { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blauw-licht); margin-bottom: 12px; display: block; }
+.lead { font-size: 1.2rem; color: var(--grijs); max-width: 60ch; }
+
+/* Knoppen: rood alleen voor de primaire actie */
+.knop { display: inline-flex; align-items: center; gap: 8px; padding: 14px 22px; border-radius: 999px; font-weight: 650; text-decoration: none; transition: transform .15s ease, background .15s ease; }
+.knop:hover { transform: translateY(-1px); }
+.knop.primair { background: var(--rood); color: var(--wit); }
+.knop.primair:hover { background: #c80000; }
+.knop.secundair { background: transparent; color: var(--blauw); border: 1.5px solid var(--blauw); }
+.knop.licht { background: var(--wit); color: var(--blauw); }
+
+.grid { display: grid; gap: 24px; }
+.grid.twee { grid-template-columns: repeat(2, 1fr); }
+.grid.drie { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 860px) { .grid.twee, .grid.drie { grid-template-columns: 1fr; } .sectie { padding: 64px 0; } }
+
+.kaart { background: var(--wit); border: 1px solid var(--lijn); border-radius: var(--radius); padding: 28px; text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 8px; transition: border-color .15s, box-shadow .15s; }
+a.kaart:hover { border-color: var(--blauw-licht); box-shadow: 0 10px 30px rgba(0, 65, 135, .08); }
+.kaart .meer { margin-top: auto; color: var(--blauw); font-weight: 650; }
+
+.label { display: inline-block; align-self: flex-start; font-size: 0.75rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--zacht); color: var(--grijs); }
+.label.concept { background: #fff4e5; color: #8a4b00; }
+
+table.specs { width: 100%; border-collapse: collapse; font-size: 0.97rem; }
+table.specs th, table.specs td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--lijn); vertical-align: top; }
+table.specs th { color: var(--grijs); font-weight: 600; width: 45%; }
+
+.foto-plek { aspect-ratio: 4 / 3; border-radius: var(--radius); background: linear-gradient(160deg, var(--zacht), #e6edf4); display: grid; place-items: center; color: var(--grijs); font-size: .9rem; border: 1px dashed var(--lijn); }
+
+.prose { max-width: 70ch; }
+.prose h2 { font-size: 1.5rem; margin-top: 1.6em; }
+.melding { background: #fff4e5; border-left: 4px solid #f0a500; padding: 14px 18px; border-radius: 8px; color: #5c3a00; font-size: .95rem; }

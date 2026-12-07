@@ -1,0 +1,55 @@
+---
+import Basis from '../../layouts/Basis.astro';
+import PaginaKop from '../../components/PaginaKop.astro';
+import { getCollection } from 'astro:content';
+
+const producten = (await getCollection('producten')).map((p) => ({
+  id: p.id,
+  naam: p.data.naam,
+  status: p.data.status,
+  specs: p.data.specs.map((s) => ({ label: s.label, waarde: `${s.waarde}${s.eenheid ? ' ' + s.eenheid : ''}` })),
+}));
+---
+<Basis titel="Modellen vergelijken">
+  <PaginaKop eyebrow="Vergelijker" titel="Modellen vergelijken" lead="Kies maximaal drie modellen. De tabel toont alleen waarden uit officiële datasheets." kruimels={[{ label: 'Warmtepompen', href: '/warmtepompen/' }, { label: 'Vergelijken' }]} />
+  <section class="sectie">
+    <div class="wrap">
+      <div class="kiezers">
+        {[0, 1, 2].map((i) => (
+          <select data-kies={i} aria-label={`Model ${i + 1}`}>
+            <option value="">Kies model {i + 1}</option>
+            {producten.map((p) => <option value={p.id}>{p.naam}</option>)}
+          </select>
+        ))}
+      </div>
+      <div id="vergelijking" class="tabel-wrap"></div>
+    </div>
+  </section>
+  <script type="application/json" id="productdata" set:html={JSON.stringify(producten)} />
+  <script>
+    const data = JSON.parse(document.getElementById('productdata')!.textContent || '[]');
+    const kiezers = [...document.querySelectorAll<HTMLSelectElement>('[data-kies]')];
+    const doel = document.getElementById('vergelijking')!;
+    const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+    function teken() {
+      const gekozen = kiezers.map((k) => data.find((p: any) => p.id === k.value)).filter(Boolean);
+      if (!gekozen.length) { doel.innerHTML = '<p class="leeg">Kies hierboven één of meer modellen.</p>'; return; }
+      const labels = [...new Set(gekozen.flatMap((p: any) => p.specs.map((s: any) => s.label)))] as string[];
+      const kop = '<tr><th></th>' + gekozen.map((p: any) => `<th scope="col">${esc(p.naam)}</th>`).join('') + '</tr>';
+      const rijen = labels.length
+        ? labels.map((l) => `<tr><th scope="row">${esc(l)}</th>` + gekozen.map((p: any) => `<td>${esc(p.specs.find((s: any) => s.label === l)?.waarde ?? '–')}</td>`).join('') + '</tr>').join('')
+        : `<tr><td colspan="${gekozen.length + 1}" class="leeg">Voor deze modellen zijn de specificaties nog niet verwerkt. Ze verschijnen hier zodra de datasheets zijn gecontroleerd.</td></tr>`;
+      doel.innerHTML = `<table class="specs vergelijk"><thead>${kop}</thead><tbody>${rijen}</tbody></table>`;
+    }
+    kiezers.forEach((k) => k.addEventListener('change', teken));
+    teken();
+  </script>
+</Basis>
+<style is:global>
+  .kiezers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 28px; }
+  .kiezers select { font: inherit; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--lijn); background: #fff; }
+  .tabel-wrap { overflow-x: auto; }
+  .vergelijk thead th { color: var(--blauw); font-size: 1.05rem; }
+  .leeg { color: var(--grijs); }
+  @media (max-width: 760px) { .kiezers { grid-template-columns: 1fr; } }
+</style>

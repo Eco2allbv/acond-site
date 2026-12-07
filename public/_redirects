@@ -1,0 +1,6 @@
+# Oude URL's van de vorige acond.nl -> nieuwe pagina's (301).
+# LET OP: onderstaande regels zijn VOORBEELDEN. Vervang ze voor livegang door de echte oude URLs uit de sitemap van de huidige site.
+/warmtepompen-2/          /warmtepompen/              301
+/veel-gestelde-vragen/    /installateurs/             301
+/blog/                    /kennis/                    301
+/contact-2/               /contact/                   301

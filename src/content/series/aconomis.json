@@ -1,0 +1,58 @@
+{
+  "naam": "ACOND Aconomis",
+  "volgorde": 3,
+  "kort": "Lucht/water-warmtepomp, 1,5 tot 16 kW.",
+  "intro": "De Aconomis-serie bestaat uit de Aconomis S, N en R.",
+  "vermogensbereik": "1,5 tot 16 kW",
+  "geschiktVoor": [],
+  "kenmerken": [
+    {
+      "tekst": "Koudemiddel R290 (propaan)",
+      "bron": {
+        "document": "Huidige website acond.nl (te verifiëren met officiële ACOND-datasheet)",
+        "url": "https://acond.nl",
+        "peildatum": "2026-12-04"
+      }
+    },
+    {
+      "tekst": "Roestvrijstalen behuizing",
+      "bron": {
+        "document": "Huidige website acond.nl (te verifiëren met officiële ACOND-datasheet)",
+        "url": "https://acond.nl",
+        "peildatum": "2026-12-04"
+      }
+    },
+    {
+      "tekst": "Copeland-compressor en Ziehl-Abegg-ventilator",
+      "bron": {
+        "document": "Huidige website acond.nl (te verifiëren met officiële ACOND-datasheet)",
+        "url": "https://acond.nl",
+        "peildatum": "2026-12-04"
+      }
+    },
+    {
+      "tekst": "Geproduceerd in Europa",
+      "bron": {
+        "document": "Huidige website acond.nl (te verifiëren met officiële ACOND-datasheet)",
+        "url": "https://acond.nl",
+        "peildatum": "2026-12-04"
+      }
+    },
+    {
+      "tekst": "5 jaar garantie op warmtepomp en compressor",
+      "bron": {
+        "document": "Huidige website acond.nl (te verifiëren met officiële ACOND-datasheet)",
+        "url": "https://acond.nl",
+        "peildatum": "2026-12-04"
+      }
+    },
+    {
+      "tekst": "Bediening en monitoring op afstand",
+      "bron": {
+        "document": "Huidige website acond.nl (te verifiëren met officiële ACOND-datasheet)",
+        "url": "https://acond.nl",
+        "peildatum": "2026-12-04"
+      }
+    }
+  ]
+}

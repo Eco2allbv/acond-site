@@ -1,0 +1,107 @@
+---
+import '../styles/global.css';
+import site from '../data/site.json';
+import { url, asset } from '../lib/url';
+
+interface Props { titel: string; omschrijving?: string; donkereHeader?: boolean }
+const { titel, omschrijving = 'ACOND lucht/water-warmtepompen in Nederland. Specificaties, downloads en advies voor installateurs en woningeigenaren.', donkereHeader = false } = Astro.props;
+const pad = Astro.url.pathname;
+const menu = [
+  { label: 'Warmtepompen', href: '/warmtepompen/' },
+  { label: 'Voor installateurs', href: '/installateurs/' },
+  { label: 'Projecten', href: '/projecten/' },
+  { label: 'Kennis', href: '/kennis/' },
+  { label: 'Over ACOND', href: '/over-acond/' },
+];
+const jaar = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titel === 'Home' ? 'ACOND warmtepompen | Warmte met rust' : `${titel} | ACOND warmtepompen`}</title>
+    <meta name="description" content={omschrijving} />
+    <link rel="icon" href={asset('/logo/acond-logo.svg')} />
+  </head>
+  <body>
+    <header class:list={['kop', { donker: donkereHeader }]}>
+      <div class="wrap kop-inner">
+        <a href={url('/')} class="logo" aria-label="ACOND – naar de homepage">
+          <img src={asset(donkereHeader ? '/logo/acond-logo-wit.svg' : '/logo/acond-logo.svg')} alt="ACOND" width="150" height="28" />
+        </a>
+        <nav aria-label="Hoofdmenu">
+          <ul>
+            {menu.map((m) => <li><a href={url(m.href)} aria-current={pad.startsWith(m.href) ? 'page' : undefined}>{m.label}</a></li>)}
+          </ul>
+        </nav>
+        <a class="knop primair klein" href={url('/contact/')}>Contact</a>
+        <details class="mobielmenu">
+          <summary aria-label="Menu openen">Menu</summary>
+          <ul>{menu.map((m) => <li><a href={url(m.href)}>{m.label}</a></li>)}</ul>
+        </details>
+      </div>
+    </header>
+    <main><slot /></main>
+    <footer class="voet">
+      <div class="wrap voet-grid">
+        <div>
+          <img src={asset('/logo/acond-logo-wit.svg')} alt="ACOND" width="140" height="26" />
+          <p class="voet-tekst">{site.rolEigenaar}: {site.eigenaar}.</p>
+        </div>
+        <div>
+          <strong>Warmtepompen</strong>
+          <a href={url('/warmtepompen/pro/')}>ACOND Pro</a>
+          <a href={url('/warmtepompen/grandis/')}>ACOND Grandis</a>
+          <a href={url('/warmtepompen/aconomis/')}>ACOND Aconomis</a>
+          <a href={url('/warmtepompen/vergelijken/')}>Vergelijken</a>
+        </div>
+        <div>
+          <strong>Service</strong>
+          <a href={url('/installateurs/')}>Downloads</a>
+          <a href={url('/kennis/')}>Kennis &amp; blog</a>
+          <a href={url('/contact/')}>Contact</a>
+        </div>
+        <div>
+          <strong>Contact</strong>
+          <a href={site.telefoonLink}>{site.telefoon}</a>
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+        </div>
+      </div>
+      <div class="wrap voet-onder">
+        <span>© {jaar} {site.eigenaar}. ACOND® is een geregistreerd merk van ACOND a.s.</span>
+        <span><a href={url('/privacy/')}>Privacy</a> · <a href={url('/colofon/')}>Colofon</a></span>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .kop { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--lijn); }
+  .kop.donker { background: rgba(0,42,87,.85); border-bottom-color: rgba(255,255,255,.1); }
+  .kop-inner { display: flex; align-items: center; gap: 32px; height: 76px; }
+  .logo img { height: 28px; width: auto; }
+  nav { margin-left: auto; }
+  nav ul { list-style: none; display: flex; gap: 26px; margin: 0; padding: 0; }
+  nav a { text-decoration: none; color: var(--inkt); font-weight: 550; font-size: .98rem; }
+  .donker nav a { color: var(--wit); }
+  nav a:hover, nav a[aria-current] { color: var(--blauw-licht); }
+  .klein { padding: 10px 18px; font-size: .95rem; }
+  .mobielmenu { display: none; position: relative; }
+  .mobielmenu summary { list-style: none; cursor: pointer; font-weight: 650; padding: 8px 4px; }
+  .donker .mobielmenu summary { color: var(--wit); }
+  .mobielmenu ul { position: absolute; right: 0; top: 44px; background: #fff; border: 1px solid var(--lijn); border-radius: 12px; padding: 10px; list-style: none; margin: 0; min-width: 220px; box-shadow: 0 12px 30px rgba(0,0,0,.12); }
+  .mobielmenu a { display: block; padding: 10px 12px; color: var(--inkt); text-decoration: none; font-weight: 550; }
+  @media (max-width: 960px) { nav { display: none; } .kop-inner .knop { margin-left: auto; } .mobielmenu { display: block; } }
+
+  .voet { background: var(--blauw-diep); color: #c9d6e6; padding: 64px 0 28px; font-size: .95rem; }
+  .voet-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px; }
+  .voet-grid div { display: flex; flex-direction: column; gap: 8px; }
+  .voet-grid img { height: 26px; width: auto; margin-bottom: 8px; align-self: flex-start; }
+  .voet strong { color: var(--wit); }
+  .voet a { color: #c9d6e6; text-decoration: none; }
+  .voet a:hover { color: var(--wit); }
+  .voet-tekst { max-width: 32ch; }
+  .voet-onder { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 48px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.12); font-size: .85rem; }
+  @media (max-width: 860px) { .voet-grid { grid-template-columns: 1fr 1fr; } }
+</style>
